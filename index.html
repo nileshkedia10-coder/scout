@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Scout is an interactive venture diligence workspace for public-source research, financial scenarios, thesis testing and two-page investment memos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scout | From startup research to investment judgement">
+<meta property="og:description" content="Explore a public-source venture case, change financial assumptions and export a two-page investment memo.">
+<meta property="og:image" content="https://nileshkedia10-coder.github.io/scout/scout-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scout venture diligence, with a sample financial sensitivity chart for Pronto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scout | Venture diligence">
+<meta name="twitter:description" content="Research, model and challenge a venture thesis in an interactive public-source workspace.">
+<meta name="twitter:image" content="https://nileshkedia10-coder.github.io/scout/scout-preview.png">
+<title>Scout | Guided Venture Diligence</title>
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div class="brand-copy"><span class="brand-name">Scout</span><span class="brand-sub">Consumer venture research</span></div></div>
+  <div class="top-actions"><a class="ghost link-button" id="demo-link" href="?case=pronto">Explore Pronto case</a><span class="local" id="save-label">Saved in this browser</span><button class="ghost dark" id="backup" title="Download a backup of all your research">Back up workspace</button><button class="ghost dark" id="restore" title="Load a saved workspace backup">Import backup</button><input type="file" accept=".json,application/json" id="restore-file" hidden></div>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-top"><div><h2>My startups</h2><span class="sidebar-count" id="company-count"></span></div><button class="ghost mobile-toggle" id="toggle-companies" aria-expanded="true" aria-controls="company-controls">Hide list</button></div>
+    <div id="company-controls"><button class="primary add-startup" id="add-company">+ Add startup</button>
+    <label class="sr" for="company-filter">Find a saved startup</label><input type="search" id="company-filter" placeholder="Find a saved startup">
+    <div id="company-list"></div>
+    <button class="ghost removed-control" id="removed-companies">Removed companies (0)</button></div>
+    <div class="sidebar-note"><b>Getting started</b><p>Add a company, or select a saved company to continue your analysis.</p><button class="text-btn" id="help">Quick guide</button></div>
+  </aside>
+  <main>
+    <div id="demo-banner" class="demo-banner" hidden><div><b>Pronto decision lab</b><p>Interactive public-source case (28 December 2026). The financial scenarios are illustrative, not reported company financials. Try any input; your demo edits reset on reload.</p></div><div class="actions"><button class="ghost" id="copy-demo-link">Copy demo link</button><a class="ghost link-button" href="?add=pronto">Add baseline to workspace</a></div></div>
+    <section class="card workspace-empty" id="workspace-empty" hidden>
+      <h1>Start your first company analysis</h1>
+      <p>Add a startup to begin a guided research process, or restore a removed workspace. Your archived research is still saved in this browser.</p>
+      <div class="actions"><button class="primary" id="empty-add">+ Add startup</button><button class="ghost" id="empty-restore">Restore a company</button></div>
+    </section>
+    <section class="headline">
+      <div class="row-top"><div class="company-identity"><div id="company-meta" class="eyebrow"></div><h1 id="company-name"></h1><div class="row-bottom"><span class="pill" id="company-status"></span><span id="company-site"></span><span class="muted" id="company-stage"></span></div></div><div class="actions company-actions"><button class="ghost" id="edit-company">Edit details</button><button class="ghost danger" id="remove-company">Remove</button></div></div>
+      <p id="thesis-summary"></p>
+      <div id="alert" class="notice" hidden></div>
+    </section>
+    <nav class="tabs" id="guide-nav" aria-label="Your diligence process" role="tablist">
+      <button class="active home-tab" role="tab" aria-selected="true" data-tab="home"><span class="tab-name">Start here</span><span class="tab-detail">Your roadmap</span></button>
+      <button role="tab" aria-selected="false" data-tab="research"><span class="tab-name"><b>1.</b> Research</span><span class="tab-detail">Gather information</span></button>
+      <button role="tab" aria-selected="false" data-tab="evidence"><span class="tab-name"><b>2.</b> Verify</span><span class="tab-detail">Check evidence</span></button>
+      <button role="tab" aria-selected="false" data-tab="model"><span class="tab-name"><b>3.</b> Model</span><span class="tab-detail">Test the numbers</span></button>
+      <button role="tab" aria-selected="false" data-tab="overview"><span class="tab-name"><b>4.</b> Assess</span><span class="tab-detail">Form your view</span></button>
+      <button role="tab" aria-selected="false" data-tab="compare"><span class="tab-name"><b>5.</b> Report</span><span class="tab-detail">Compare & export</span></button>
+    </nav>
+    <section class="panel" id="home">
+      <div class="welcome-card">
+        <div class="welcome-main"><div class="welcome-overline" id="welcome-overline">Your diligence roadmap</div><h2 id="welcome-title">From a startup idea to an investment memo.</h2><p id="welcome-description">Follow five practical steps. Your research and assumptions stay with the selected company, so you can return later and pick up where you left off.</p><div class="actions welcome-actions"><button class="primary resume-btn" id="resume-workflow">Start research</button><button class="ghost demo-evidence" id="demo-evidence" data-go="evidence" hidden>Review sourced claims</button><button class="ghost demo-evidence" id="demo-memo" data-go="compare" hidden>View two-page memo</button></div><p class="next-detail" id="resume-detail"></p></div>
+        <div class="welcome-summary"><div class="summary-top"><span id="progress-title">Research progress</span><strong id="home-progress">0 of 5</strong></div><div class="progress-track" id="progress-track" aria-hidden="true"><div id="home-progress-fill"></div></div><p id="home-progress-label">Complete your research steps.</p><div id="home-stats"></div></div>
+      </div>
+      <div class="card gate-board" id="decision-board"><div class="heading"><div><h2>Investment decision lab</h2><p class="muted">Find the evidence that would support or invalidate the thesis. These are diligence questions, not an investment recommendation.</p></div><span class="pill neutral" id="gate-count"></span></div><div id="gate-priority" class="gate-priority"></div><div id="gate-grid" class="gate-grid"></div><p class="field-help">A gate is supported or challenged only when you record a rationale. No automatic score or recommendation.</p></div>
+      <div class="section-heading"><h2>Your five steps</h2><p>Open any step at any time. Each step tells you what to do and what you get.</p></div>
+      <div class="roadmap" id="roadmap"></div>
+      <div class="card compact-card info-card"><h2>How Scout uses AI</h2><p>Scout creates research instructions for a web-enabled AI assistant. You run the research there, paste its results here, verify the original sources, and make your own judgement. Nothing is accepted automatically.</p></div>
+    </section>
+    <section class="panel" id="research" hidden>
+      <div class="step-intro"><span class="stage-tag">Step 1 of 5</span><h2>Research the company</h2><p>Find public information about the product, market, funding, customers and competitors. Scout builds a structured research prompt for you.</p></div>
+      <div class="research-layout">
+        <div class="card process-card">
+          <div class="process-heading"><span class="process-letter">A</span><div><h3>Prepare your research</h3><p>Pick a research goal and adjust the question if needed.</p></div></div>
+          <label for="research-mode">What do you want to investigate?</label><select id="research-mode"><option value="screen">Initial company screening</option><option value="change">What has changed recently?</option><option value="competition">Who are the competitors?</option><option value="risk">What could invalidate the thesis?</option></select>
+          <p class="field-help" id="research-mode-help"></p>
+          <label for="focus">Your research question</label><textarea class="short" id="focus"></textarea>
+          <div class="process-heading second-heading"><span class="process-letter">B</span><div><h3>Run the research in ChatGPT</h3><p>Copy your prompt, open ChatGPT in a new tab, paste it and send.</p></div></div>
+          <div class="actions"><button class="primary" id="copy-prompt">Copy research prompt</button><a class="ghost link-button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a></div>
+          <button class="text-btn prompt-toggle" id="generate">Preview the generated prompt</button>
+          <details id="prompt-details"><summary>View full AI instructions</summary><label class="sr" for="prompt-output">Generated prompt</label><textarea id="prompt-output" class="code" readonly placeholder="Generate a prompt to inspect it here."></textarea></details>
+        </div>
+        <div class="card process-card">
+          <div class="process-heading"><span class="process-letter">C</span><div><h3>Import the research result</h3><p>When ChatGPT replies, copy the entire JSON response (the structured text beginning with a bracket or brace).</p></div></div>
+          <div class="heading"><label for="import-output">Paste the AI response here</label><button class="ghost" id="import-research-file-btn">Upload JSON</button><input type="file" id="import-research-file" accept=".json,application/json" hidden></div><textarea id="import-output" class="code import-text" placeholder="Paste the complete JSON response from ChatGPT"></textarea>
+          <div class="actions"><button class="primary" id="validate">Check & review results</button><button class="ghost" id="clear-import">Clear</button></div><p id="import-status" role="status" aria-live="polite"></p>
+          <div class="inline-tip"><b>What happens next?</b><p>Scout checks the format, identifies new or changed claims, and separates suggested competitors and questions. You decide which items to keep.</p></div>
+        </div>
+      </div>
+      <div class="card review-card" id="review-card" hidden><div class="heading"><div><h3>Review the suggested findings</h3><p class="muted">Open the original source. Accept a claim only if the source supports it, or dismiss it.</p></div></div><div id="review"></div><div id="suggestions"></div></div>
+      <div class="step-footer"><button class="ghost" data-go="home">Back to roadmap</button><div><span class="next-caption">Next: check your sources</span><button class="primary" data-go="evidence">Continue to evidence</button></div></div>
+    </section>
+    <section class="panel" id="evidence" hidden>
+      <div class="step-intro"><span class="stage-tag">Step 2 of 5</span><h2>Verify the evidence</h2><p>Check that each important claim is backed by its original public source. A company-reported claim is not the same as an audited fact.</p></div>
+      <div class="card verify-summary"><div><h3 id="evidence-progress-title">Source review</h3><p id="evidence-progress-desc" class="muted"></p></div><div class="verify-progress"><div class="progress-track"><div id="evidence-progress-fill"></div></div><span id="evidence-progress-count"></span></div><button class="ghost" data-go="research">Find more sources</button></div>
+      <div class="card"><div class="heading"><div><h3>Evidence register</h3><p class="muted">Open each source link. Compare the claim, date and source type, then mark it reviewed.</p></div><button class="primary" id="add-evidence">+ Add a source manually</button></div>
+      <div class="filters"><input type="search" id="evidence-filter" placeholder="Search claims or sources"><select id="type-filter" aria-label="Filter by source type"><option value="">All source types</option><option>Company</option><option>Investor</option><option>Regulator</option><option>Reporting</option><option>Other</option></select><button class="ghost" id="unreviewed-filter" aria-pressed="false">Only unreviewed</button></div><div id="sources"></div></div>
+      <div class="card"><h3>Evidence change log</h3><p class="muted">When you accept an updated claim, Scout keeps the previous version for comparison.</p><div id="changes"></div></div>
+      <div class="step-footer"><button class="ghost" data-go="research">Back to research</button><div><span class="next-caption">Next: test the business model</span><button class="primary" data-go="model">Continue to financial model</button></div></div>
+    </section>
+    <section class="panel" id="model" hidden>
+      <div class="step-intro"><span class="stage-tag">Step 3 of 5</span><h2>Test the business economics</h2><p>Change the assumptions to understand how the business makes money, what drives profit and where the numbers break down.</p></div>
+      <div class="notice model-warning"><b>Scenario, not actual company financials.</b> All values are illustrative unless you independently research and substantiate them. Do not present assumed values as reported revenue or profitability.</div>
+      <div class="model-layout">
+        <div class="card model-input-card"><div class="heading"><div><h3>Financial assumptions</h3><p class="muted">Select the business model, then edit its inputs.</p></div><button class="ghost" id="reset-model">Reset inputs</button></div><label for="model-type">How does this company make money?</label><select id="model-type"></select><p id="model-description" class="field-help"></p><div id="model-fields" class="input-grid"></div><div id="model-error" class="error" role="alert"></div></div>
+        <div class="card model-result-card"><div class="heading"><div><h3>What the model tells you</h3><p class="muted">Results update instantly as you change the assumptions.</p></div><span class="pill neutral" id="scenario-status">Not reviewed</span></div><div id="model-results" class="model-metrics"></div><p class="muted small" id="model-note"></p><button class="primary" id="review-model">Mark scenario reviewed</button><p class="field-help">Use this after you have tested the inputs and understood the results.</p></div>
+      </div>
+      <div class="card"><div class="heading"><div><h3>How sensitive is the business?</h3><p class="muted" id="scenario-note"></p></div><span class="pill neutral">Downside / base / upside</span></div><div id="scenario-table" class="table-scroll scenario-comparison"></div></div>
+      <div class="card" id="shift-analysis" hidden><div class="heading"><div><h3>Pricing vs. utilisation</h3><p class="muted">Local contribution per paid shift under different customer receipt and billable-hour assumptions. Try changing the inputs above to see where the model breaks.</p></div></div><div id="shift-message" class="inline-tip"></div><div id="shift-matrix" class="table-scroll"></div><p class="field-help">Negative values show a local loss. Positive values show local contribution, not company profit. All assumptions are hypothetical.</p></div>
+      <div class="step-footer"><button class="ghost" data-go="evidence">Back to evidence</button><div><span class="next-caption">Next: develop your thesis</span><button class="primary" data-go="overview">Continue to investment view</button></div></div>
+    </section>
+    <section class="panel" id="overview" hidden>
+      <div class="step-intro"><span class="stage-tag">Step 4 of 5</span><h2>Form your investment view</h2><p>Use the evidence and financial scenarios to articulate your independent opinion, the risks and what you still need to learn.</p></div>
+      <div class="metrics" id="overview-metrics"></div>
+      <div class="columns">
+        <div class="card"><div class="heading"><h3>Why is this company interesting?</h3><span class="label">Your thesis</span></div><p class="muted">Write a short argument: what customer problem is solved, why the company could win, and what must be true.</p><label class="sr" for="thesis-edit">Investment thesis</label><textarea id="thesis-edit" placeholder="I am interested in this company because..."></textarea><label for="verdict">Preliminary screening decision</label><select id="verdict"><option>First look</option><option>Prioritise diligence</option><option>Verify operating status</option><option>Growth-stage watch</option><option>Existing investor benchmark</option><option>Watchlist</option><option>Pass for now</option></select><p class="field-help">This is a research priority, not a decision to invest.</p><label for="confidence">Confidence in the evidence</label><select id="confidence"><option>Unassessed</option><option>Low</option><option>Medium</option><option>High</option></select></div>
+        <div class="card"><h3>What would change your mind?</h3><p class="muted">Record your own observations. Consider product quality, recurring demand, economics, competitors and risks.</p><label for="notes">Your observations and key risks</label><textarea id="notes" class="tall" placeholder="What I observed... What would make me pass... What I need to verify..."></textarea><div class="inline-tip"><b>Good investor thinking</b><p>Describe a test that would disprove your thesis rather than just listing reasons to like the company.</p></div></div>
+      </div>
+      <div class="columns">
+        <div class="card"><h3>Hypotheses to test</h3><p class="muted small">Unproven ideas that need evidence. Keep them separate from facts.</p><div id="hypotheses"></div><form class="inline" id="hyp-form"><input id="hyp-input" aria-label="New hypothesis" placeholder="e.g. Customers order every week" required maxlength="600"><button class="ghost" type="submit">Add</button></form></div>
+        <div class="card"><h3>Open diligence questions</h3><p class="muted small">Questions you would ask founders, customers or experts before proceeding.</p><div id="questions"></div><form class="inline" id="question-form"><input id="question-input" aria-label="New diligence question" placeholder="e.g. What is repeat retention?" required maxlength="600"><button class="ghost" type="submit">Add</button></form></div>
+      </div>
+      <div class="card"><div class="heading"><div><h3>Decision journal</h3><p class="muted">Capture what changed your view so you can explain your reasoning later.</p></div><button class="ghost" id="log-decision">Record decision</button></div><div id="journal"></div></div>
+      <div class="step-footer"><button class="ghost" data-go="model">Back to model</button><div><span class="next-caption">Next: compare and export</span><button class="primary" data-go="compare">Prepare investment memo</button></div></div>
+    </section>
+    <section class="panel" id="compare" hidden>
+      <div class="step-intro"><span class="stage-tag">Step 5 of 5</span><h2>Compare and export your research</h2><p>Review relevant competitors and produce a clear, source-backed investment memo. Your independent judgement matters more than a long list of facts.</p></div>
+      <div class="card memo-card"><div class="heading memo-heading"><div><h3>Two-page investment memo</h3><p class="muted">A concise, source-linked investment brief with charts calculated from your model inputs.</p></div><div class="actions"><button class="primary" id="export-memo">Download 2-page PDF</button><button class="ghost" id="print-memo">Print / save PDF</button></div></div><div class="actions memo-secondary"><button class="ghost" id="refine-memo">Refine highlights with AI</button><button class="ghost" id="export-full">Full research notes</button></div><div class="memo-status" id="memo-readiness"></div><div id="memo-preview" aria-label="Two-page investment memo preview"></div></div>
+      <div class="card"><div class="heading"><div><h3>Relevant competitors</h3><p class="muted">Use companies with a similar customer, business model or geography. Add them to your workspace if you want to analyse them separately.</p></div><button class="ghost" id="add-peer">+ Add competitor</button></div><div id="peers"></div></div>
+      <div class="card"><h3>Compare your saved startups</h3><p class="muted">Tick the companies you want to compare their stage, status and research questions. Different business models do not imply comparable valuation.</p><div id="compare-select" class="checks"></div><div id="compare-table" class="table-scroll"></div></div>
+
+      <div class="step-footer"><button class="ghost" data-go="overview">Back to investment view</button><button class="primary" data-go="home">Return to roadmap</button></div>
+    </section>
+    <footer>Scout is a public-source research workspace. Main workspace data is saved in this browser; the Pronto demo is a separate session. Research uses an external AI assistant, not a live AI API or unattended jobs.</footer>
+  </main>
+</div>
+<dialog id="dialog"><form method="dialog" id="dialog-form"><div class="heading"><h2 id="dialog-title"></h2><button value="cancel" type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div><div id="dialog-content"></div><p id="dialog-error" class="error" role="alert"></p><div class="actions"><button class="primary" type="submit" id="dialog-submit">Save</button><button class="ghost" type="button" id="cancel-dialog">Cancel</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script><script src="pronto.js?v=7"></script><script src="core.js?v=7"></script><script src="report.js?v=7"></script><script src="app.js?v=7"></script>
+</body></html>
